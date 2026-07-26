@@ -1,0 +1,80 @@
+{
+  "slug": "court-order-cancellation",
+  "title": "Заявление на отмену судебного приказа",
+  "description": "Возражение относительно исполнения судебного приказа в порядке гл. 11 ГПК РФ (ст. 128-129).",
+  "icon": "⚖️",
+  "category": "court",
+  "sections": [
+    {
+      "id": "court_info",
+      "title": "Судебный участок",
+      "description": "Данные мирового судьи, вынесшего приказ",
+      "fields": [
+        { "id": "court_number", "label": "Номер судебного участка", "type": "text", "required": true, "placeholder": "123" },
+        { "id": "court_district", "label": "Район / город судебного участка", "type": "text", "required": true, "placeholder": "Тверской район г. Москвы" },
+        { "id": "judge_name", "label": "ФИО мирового судьи", "type": "text", "required": true, "placeholder": "Сидорова Мария Ивановна" }
+      ]
+    },
+    {
+      "id": "debtor",
+      "title": "Данные должника (заявитель)",
+      "description": "Ваши данные как должника",
+      "fields": [
+        { "id": "debtor_full_name", "label": "ФИО должника (полностью)", "type": "text", "required": true, "placeholder": "Иванов Иван Иванович" },
+        { "id": "debtor_address", "label": "Адрес регистрации должника", "type": "text", "required": true, "placeholder": "г. Москва, ул. Примерная, д. 1, кв. 1, индекс 123456" },
+        { "id": "debtor_phone", "label": "Телефон должника", "type": "text", "required": false, "placeholder": "+7 (999) 123-45-67" },
+        { "id": "debtor_email", "label": "Электронная почта должника", "type": "text", "required": false, "placeholder": "example@mail.ru" }
+      ]
+    },
+    {
+      "id": "claimant",
+      "title": "Данные взыскателя",
+      "description": "Данные лица, в пользу которого вынесен приказ",
+      "fields": [
+        { "id": "claimant_full_name", "label": "ФИО / наименование взыскателя", "type": "text", "required": true, "placeholder": "ПАО «Сбербанк» / Петров П.П." },
+        { "id": "claimant_address", "label": "Адрес взыскателя", "type": "text", "required": true, "placeholder": "г. Москва, ул. Примерная, д. 2" }
+      ]
+    },
+    {
+      "id": "order_info",
+      "title": "Данные судебного приказа",
+      "description": "Информация о судебном приказе, который оспаривается",
+      "fields": [
+        { "id": "order_case_number", "label": "Номер дела", "type": "text", "required": true, "placeholder": "2-1234/2025" },
+        { "id": "order_date", "label": "Дата вынесения судебного приказа", "type": "date", "required": true },
+        { "id": "order_received_date", "label": "Дата получения копии приказа", "type": "date", "required": true },
+        { "id": "order_amount", "label": "Сумма взыскания (руб.)", "type": "number", "required": true, "placeholder": "150000" },
+        { "id": "order_basis", "label": "Основание взыскания (как указано в приказе)", "type": "text", "required": true, "placeholder": "Задолженность по кредитному договору №123 от 01.01.2023" }
+      ]
+    },
+    {
+      "id": "objection",
+      "title": "Основания возражения",
+      "description": "Укажите причины несогласия с судебным приказом",
+      "fields": [
+        { "id": "objection_reason", "label": "Основная причина несогласия", "type": "select", "required": true, "options": [
+          { "label": "Не согласен с суммой задолженности", "value": "dispute_amount" },
+          { "label": "Задолженность полностью погашена", "value": "already_paid" },
+          { "label": "Не является должником / путаница с данными", "value": "not_debtor" },
+          { "label": "Истёк срок исковой давности", "value": "expired_limitation" },
+          { "label": "Не согласен с расчётом процентов / пеней", "value": "dispute_interest" },
+          { "label": "Иное (укажите в описании)", "value": "other" }
+        ]},
+        { "id": "objection_description", "label": "Подробное описание причин несогласия", "type": "textarea", "required": true, "placeholder": "Задолженность погашена полностью 15.03.2025, что подтверждается квитанцией об оплате..." },
+        { "id": "has_evidence", "label": "Имеются подтверждающие документы", "type": "checkbox", "required": false, "default": false },
+        { "id": "evidence_list", "label": "Перечень прилагаемых документов", "type": "textarea", "required": false, "placeholder": "1. Копия квитанции об оплате от 15.03.2025\n2. Выписка с банковского счёта" }
+      ]
+    }
+  ],
+  "document_template": {
+    "title": "ВОЗРАЖЕНИЕ\nотносительно исполнения судебного приказа",
+    "body": "Мировому судье судебного участка №{{court_number}}\n{{court_district}}\nСудье: {{judge_name}}\n\nДолжник: {{debtor_full_name}}\nАдрес: {{debtor_address}}{{#debtor_phone}}\nТелефон: {{debtor_phone}}{{/debtor_phone}}{{#debtor_email}}\nE-mail: {{debtor_email}}{{/debtor_email}}\n\nВзыскатель: {{claimant_full_name}}\nАдрес: {{claimant_address}}\n\nДело №{{order_case_number}}\n\nВОЗРАЖЕНИЕ\nотносительно исполнения судебного приказа\n\n{{order_date}} мировым судьёй судебного участка №{{court_number}} {{court_district}} (судья — {{judge_name}}) был вынесен судебный приказ по делу №{{order_case_number}} о взыскании с {{debtor_full_name}} в пользу {{claimant_full_name}} денежных средств в размере {{order_amount}} ({{order_amount_words}}) рублей на основании: {{order_basis}}.\n\nКопию судебного приказа я получил(а) {{order_received_date}}.\n\nВ соответствии со ст. 128 ГПК РФ, судья в течение пяти дней со дня вынесения судебного приказа высылает копию судебного приказа должнику, который в течение десяти дней со дня получения приказа имеет право представить возражения относительно его исполнения.\n\nВ соответствии со ст. 129 ГПК РФ, при поступлении в установленный срок возражений должника относительно исполнения судебного приказа судья отменяет судебный приказ. В таком случае взыскатель вправе предъявить свои требования в порядке искового производства.\n\nНа основании изложенного и руководствуясь ст. 128, 129 ГПК РФ,\n\nПРОШУ:\n\n1. Отменить судебный приказ от {{order_date}} по делу №{{order_case_number}}.\n\n2. Разъяснить взыскателю {{claimant_full_name}}, что заявленное требование может быть предъявлено в порядке искового производства.\n\nОбоснование возражения:\n{{objection_description}}{{#has_evidence}}\n\nПриложения:\n{{evidence_list}}{{/has_evidence}}\n\n«___» ____________ _____ г.\n\n________________ / {{debtor_full_name}} /"
+  },
+  "legal_references": [
+    { "article": "ст. 121 ГПК РФ", "description": "Приказное производство" },
+    { "article": "ст. 122 ГПК РФ", "description": "Требования, по которым выдаётся судебный приказ" },
+    { "article": "ст. 128 ГПК РФ", "description": "Извещение должника о вынесении судебного приказа" },
+    { "article": "ст. 129 ГПК РФ", "description": "Отмена судебного приказа" },
+    { "article": "ст. 130 ГПК РФ", "description": "Разъяснение взыскателю права на предъявление иска" }
+  ]
+}

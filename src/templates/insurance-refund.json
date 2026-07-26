@@ -1,0 +1,79 @@
+{
+  "slug": "insurance-refund",
+  "title": "Заявление на возврат страховки",
+  "description": "Заявление о возврате страховой премии при досрочном расторжении договора страхования. На основе Указания ЦБ РФ N 3854-У и Закона «О защите прав потребителей».",
+  "icon": "🛡️",
+  "category": "financial",
+  "sections": [
+    {
+      "id": "insured",
+      "title": "Данные страхователя",
+      "description": "Ваши данные как лица, оформившего страховку",
+      "fields": [
+        { "id": "insured_full_name", "label": "ФИО страхователя (полностью)", "type": "text", "required": true, "placeholder": "Иванов Иван Иванович" },
+        { "id": "insured_passport", "label": "Паспортные данные страхователя", "type": "text", "required": true, "placeholder": "Серия 0000 № 000000, выдан..." },
+        { "id": "insured_address", "label": "Адрес регистрации", "type": "text", "required": true, "placeholder": "г. Москва, ул. Примерная, д. 1, кв. 1, индекс 123456" },
+        { "id": "insured_phone", "label": "Телефон", "type": "text", "required": true, "placeholder": "+7 (999) 123-45-67" },
+        { "id": "insured_email", "label": "Электронная почта", "type": "text", "required": false, "placeholder": "example@mail.ru" },
+        { "id": "insured_bank_account", "label": "Банковские реквизиты для возврата", "type": "textarea", "required": true, "placeholder": "Получатель: Иванов И.И.\nСчёт: 40817810000000012345\nБИК: 044525225\nБанк: ПАО Сбербанк" }
+      ]
+    },
+    {
+      "id": "insurer",
+      "title": "Данные страховой компании",
+      "description": "Информация о страховщике",
+      "fields": [
+        { "id": "insurer_name", "label": "Наименование страховой компании", "type": "text", "required": true, "placeholder": "ООО «СК Сбербанк страхование жизни»" },
+        { "id": "insurer_address", "label": "Адрес страховой компании", "type": "text", "required": true, "placeholder": "115184, г. Москва, ул. Большая Татарская, д. 9" },
+        { "id": "insurer_inn", "label": "ИНН страховой компании (если известен)", "type": "text", "required": false, "placeholder": "7707083893" }
+      ]
+    },
+    {
+      "id": "policy",
+      "title": "Данные полиса",
+      "description": "Информация о страховом полисе",
+      "fields": [
+        { "id": "insurance_type", "label": "Вид страхования", "type": "select", "required": true, "options": [
+          { "label": "Страхование жизни (при кредитовании)", "value": "life_credit" },
+          { "label": "КАСКО", "value": "kasko" },
+          { "label": "Страхование от несчастного случая", "value": "accident" },
+          { "label": "Страхование имущества", "value": "property" },
+          { "label": "ДСАГО (дополнительное к ОСАГО)", "value": "dsago" },
+          { "label": "Иное добровольное страхование", "value": "other" }
+        ]},
+        { "id": "policy_number", "label": "Номер страхового полиса", "type": "text", "required": true, "placeholder": "ССЖ-123456/2025" },
+        { "id": "policy_date", "label": "Дата заключения договора страхования", "type": "date", "required": true },
+        { "id": "policy_end_date", "label": "Дата окончания действия полиса", "type": "date", "required": true },
+        { "id": "premium_amount", "label": "Сумма уплаченной страховой премии (руб.)", "type": "number", "required": true, "placeholder": "45000" },
+        { "id": "credit_contract_number", "label": "Номер кредитного договора (если страховка к кредиту)", "type": "text", "required": false, "placeholder": "КД-12345 от 01.01.2025" },
+        { "id": "credit_repaid_date", "label": "Дата досрочного погашения кредита (если применимо)", "type": "date", "required": false }
+      ]
+    },
+    {
+      "id": "reason",
+      "title": "Основание возврата",
+      "description": "Причина расторжения договора страхования",
+      "fields": [
+        { "id": "refund_reason", "label": "Причина возврата", "type": "select", "required": true, "options": [
+          { "label": "Период охлаждения (14 дней с момента оформления)", "value": "cooling_period" },
+          { "label": "Досрочное погашение кредита", "value": "early_repayment" },
+          { "label": "Отказ от навязанной страховки", "value": "imposed_insurance" },
+          { "label": "Досрочное расторжение по инициативе страхователя", "value": "early_termination" },
+          { "label": "Страховой случай не наступил, договор истёк", "value": "expired_no_claim" }
+        ]},
+        { "id": "refund_reason_description", "label": "Дополнительные пояснения (при необходимости)", "type": "textarea", "required": false, "placeholder": "Страховка была навязана при оформлении кредита без возможности отказа..." },
+        { "id": "application_date", "label": "Дата подачи заявления", "type": "date", "required": true }
+      ]
+    }
+  ],
+  "document_template": {
+    "title": "ЗАЯВЛЕНИЕ\nо возврате страховой премии при досрочном расторжении договора страхования",
+    "body": "Руководителю\n{{insurer_name}}\nАдрес: {{insurer_address}}{{#insurer_inn}}\nИНН: {{insurer_inn}}{{/insurer_inn}}\n\nот {{insured_full_name}}\nПаспорт: {{insured_passport}}\nАдрес: {{insured_address}}\nТелефон: {{insured_phone}}{{#insured_email}}\nE-mail: {{insured_email}}{{/insured_email}}\n\nЗАЯВЛЕНИЕ\nо возврате страховой премии при досрочном расторжении договора страхования\n\n{{policy_date}} между мной, {{insured_full_name}} (Страхователь), и {{insurer_name}} (Страховщик) был заключён договор {{#insurance_type_life_credit}}страхования жизни (при кредитовании){{/insurance_type_life_credit}}{{#insurance_type_kasko}}КАСКО{{/insurance_type_kasko}}{{#insurance_type_accident}}страхования от несчастного случая{{/insurance_type_accident}}{{#insurance_type_property}}страхования имущества{{/insurance_type_property}}{{#insurance_type_dsago}}ДСАГО{{/insurance_type_dsago}}{{#insurance_type_other}}добровольного страхования{{/insurance_type_other}} (полис №{{policy_number}}), сроком действия с {{policy_date}} по {{policy_end_date}}.\n\nМною была уплачена страховая премия в размере {{premium_amount}} ({{premium_amount_words}}) рублей.{{#credit_contract_number}}\n\nСтраховой полис был оформлен в связи с заключением кредитного договора №{{credit_contract_number}}.{{/credit_contract_number}}{{#credit_repaid_date}}\nКредит был погашен досрочно {{credit_repaid_date}}.{{/credit_repaid_date}}\n\nОснование для возврата страховой премии: {{#refund_reason_cooling_period}}заявление подано в период охлаждения (14 календарных дней с даты заключения договора страхования), в соответствии с Указанием Банка России от 20.11.2015 № 3854-У «О минимальных (стандартных) требованиях к условиям и порядку осуществления отдельных видов добровольного страхования».{{/refund_reason_cooling_period}}{{#refund_reason_early_repayment}}досрочное погашение кредита. В соответствии с п. 10 ст. 11 Федерального закона от 21.12.2021 № 430-ФЗ, при досрочном погашении кредита страхователь вправе отказаться от договора страхования и получить возврат части страховой премии за неистёкший период.{{/refund_reason_early_repayment}}{{#refund_reason_imposed_insurance}}отказ от навязанной страховки в соответствии со ст. 16 Закона РФ «О защите прав потребителей» (Запрещение обусловливать приобретение одних товаров (работ, услуг) обязательным приобретением иных товаров (работ, услуг)).{{/refund_reason_imposed_insurance}}{{#refund_reason_early_termination}}досрочное расторжение договора страхования по инициативе страхователя в соответствии со ст. 958 ГК РФ.{{/refund_reason_early_termination}}{{#refund_reason_expired_no_claim}}истечение срока действия договора страхования без наступления страхового случая.{{/refund_reason_expired_no_claim}}{{#refund_reason_description}}\n\nДополнительные пояснения: {{refund_reason_description}}{{/refund_reason_description}}\n\nНа основании вышеизложенного и руководствуясь Указанием Банка России от 20.11.2015 № 3854-У, ст. 958 ГК РФ, ст. 16 Закона РФ «О защите прав потребителей»,\n\nПРОШУ:\n\n1. Расторгнуть договор страхования по полису №{{policy_number}} с {{application_date}}.\n\n2. Возвратить страховую премию (её часть, пропорциональную неистёкшему сроку действия договора) в размере, определяемом в соответствии с условиями договора и действующим законодательством.\n\n3. Перечислить денежные средства по следующим реквизитам:\n{{insured_bank_account}}\n\n4. Дать ответ на настоящее заявление в течение 10 (десяти) рабочих дней с момента получения.\n\nВ случае неудовлетворения моих требований в добровольном порядке я буду вынужден(а) обратиться в суд с иском о защите прав потребителей, а также в Банк России и Роспотребнадзор.\n\nПриложения:\n1. Копия страхового полиса №{{policy_number}}\n2. Копия документа, подтверждающего уплату страховой премии\n3. Копия паспорта (первая страница и регистрация){{#credit_repaid_date}}\n4. Справка о полном погашении кредита{{/credit_repaid_date}}\n\n«{{application_date}}»\n\n________________ / {{insured_full_name}} /"
+  },
+  "legal_references": [
+    { "article": "Указание ЦБ РФ от 20.11.2015 № 3854-У", "description": "Минимальные требования к добровольному страхованию (период охлаждения)" },
+    { "article": "ст. 958 ГК РФ", "description": "Досрочное прекращение договора страхования" },
+    { "article": "ст. 16 ЗоЗПП", "description": "Запрещение навязывания услуг" },
+    { "article": "Федеральный закон от 21.12.2021 № 430-ФЗ, ст. 11 п. 10", "description": "Возврат страховой премии при досрочном погашении кредита" }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "slug": "contractor-agreement",
+  "title": "Договор подряда",
+  "description": "Договор подряда на выполнение работ. На основе гл. 37 ГК РФ (ст. 702-757). Подходит для строительных, ремонтных и иных работ.",
+  "icon": "🔨",
+  "category": "contracts",
+  "sections": [
+    {
+      "id": "parties",
+      "title": "Стороны договора",
+      "description": "Укажите данные заказчика и подрядчика",
+      "fields": [
+        { "id": "customer_type", "label": "Тип заказчика", "type": "select", "required": true, "options": [
+          { "label": "Физическое лицо", "value": "individual" },
+          { "label": "Организация (юр. лицо)", "value": "organization" },
+          { "label": "Индивидуальный предприниматель", "value": "ip" }
+        ]},
+        { "id": "customer_name", "label": "ФИО / Наименование заказчика", "type": "text", "required": true, "placeholder": "Иванов Иван Иванович / ООО «Компания»" },
+        { "id": "customer_passport_or_inn", "label": "Паспорт (физлицо) / ИНН (юрлицо/ИП)", "type": "text", "required": true, "placeholder": "Серия 0000 № 000000, выдан..." },
+        { "id": "customer_address", "label": "Адрес заказчика", "type": "text", "required": true, "placeholder": "г. Москва, ул. Примерная, д. 1, кв. 1" },
+        { "id": "contractor_type", "label": "Тип подрядчика", "type": "select", "required": true, "options": [
+          { "label": "Физическое лицо", "value": "individual" },
+          { "label": "Организация (юр. лицо)", "value": "organization" },
+          { "label": "Индивидуальный предприниматель", "value": "ip" }
+        ]},
+        { "id": "contractor_name", "label": "ФИО / Наименование подрядчика", "type": "text", "required": true, "placeholder": "Петров Пётр Петрович / ООО «Стройка»" },
+        { "id": "contractor_passport_or_inn", "label": "Паспорт (физлицо) / ИНН (юрлицо/ИП)", "type": "text", "required": true, "placeholder": "Серия 0000 № 000000, выдан..." },
+        { "id": "contractor_address", "label": "Адрес подрядчика", "type": "text", "required": true, "placeholder": "г. Москва, ул. Примерная, д. 2, кв. 2" }
+      ]
+    },
+    {
+      "id": "work",
+      "title": "Предмет договора",
+      "description": "Описание работ, которые необходимо выполнить",
+      "fields": [
+        { "id": "work_description", "label": "Описание работ", "type": "textarea", "required": true, "placeholder": "Капитальный ремонт квартиры: демонтаж старых покрытий, выравнивание стен и полов, укладка плитки, покраска стен, установка сантехники" },
+        { "id": "work_address", "label": "Адрес выполнения работ", "type": "text", "required": true, "placeholder": "г. Москва, ул. Ленина, д. 10, кв. 5" },
+        { "id": "work_result", "label": "Ожидаемый результат (описание)", "type": "textarea", "required": true, "placeholder": "Квартира после капитального ремонта в состоянии, пригодном для проживания, в соответствии с согласованным дизайн-проектом" },
+        { "id": "materials_provided_by", "label": "Кто обеспечивает материалы", "type": "select", "required": true, "options": [
+          { "label": "Подрчик за свой счёт (включены в стоимость)", "value": "contractor" },
+          { "label": "Заказчик предоставляет материалы", "value": "customer" },
+          { "label": "Совместно (разграничение в описании)", "value": "shared" }
+        ]},
+        { "id": "materials_description", "label": "Описание материалов (кто обеспечивает что)", "type": "textarea", "required": false, "placeholder": "Подрчик: плиточный клей, затирка, грунтовка. Заказчик: плитка, сантехника, краска." }
+      ]
+    },
+    {
+      "id": "terms",
+      "title": "Сроки и стоимость",
+      "description": "Сроки выполнения работ и стоимость",
+      "fields": [
+        { "id": "work_start_date", "label": "Дата начала работ", "type": "date", "required": true },
+        { "id": "work_end_date", "label": "Дата окончания работ", "type": "date", "required": true },
+        { "id": "has_stages", "label": "Работы выполняются поэтапно", "type": "checkbox", "required": false, "default": false },
+        { "id": "stages_description", "label": "Описание этапов работ", "type": "textarea", "required": false, "placeholder": "Этап 1: демонтаж — 5 дней\nЭтап 2: выравнивание — 7 дней\nЭтап 3: отделка — 14 дней" },
+        { "id": "total_price", "label": "Общая стоимость работ (руб.)", "type": "number", "required": true, "placeholder": "350000" },
+        { "id": "price_includes_materials", "label": "Стоимость включает материалы", "type": "checkbox", "required": false, "default": true },
+        { "id": "prepayment_percent", "label": "Предоплата (% от стоимости, 0 = без предоплаты)", "type": "number", "required": false, "default": 30, "placeholder": "30" },
+        { "id": "payment_schedule", "label": "Порядок оплаты", "type": "select", "required": true, "options": [
+          { "label": "Предоплата + оплата по завершении", "value": "prepayment_then_final" },
+          { "label": "Оплата поэтапно (по завершении каждого этапа)", "value": "by_stage" },
+          { "label": "Полная оплата после приёмки работ", "value": "after_acceptance" }
+        ]}
+      ]
+    },
+    {
+      "id": "warranty",
+      "title": "Гарантия и приёмка",
+      "description": "Гарантийные обязательства и порядок приёмки",
+      "fields": [
+        { "id": "warranty_months", "label": "Гарантийный срок на работы (месяцев)", "type": "number", "required": false, "default": 12, "placeholder": "12" },
+        { "id": "acceptance_days", "label": "Срок на приёмку работ (дней)", "type": "number", "required": false, "default": 5, "placeholder": "5" },
+        { "id": "defect_fix_days", "label": "Срок устранения недостатков (дней)", "type": "number", "required": false, "default": 14, "placeholder": "14" }
+      ]
+    },
+    {
+      "id": "signing",
+      "title": "Заключение договора",
+      "description": "Место и дата подписания",
+      "fields": [
+        { "id": "city", "label": "Город заключения договора", "type": "text", "required": true, "placeholder": "Москва" },
+        { "id": "signing_date", "label": "Дата заключения договора", "type": "date", "required": true }
+      ]
+    }
+  ],
+  "document_template": {
+    "title": "ДОГОВОР ПОДРЯДА",
+    "body": "г. {{city}}                                                                                    «{{signing_date}}»\n\n{{#customer_type_individual}}Гр. {{customer_name}}{{/customer_type_individual}}{{#customer_type_organization}}{{customer_name}}{{/customer_type_organization}}{{#customer_type_ip}}Индивидуальный предприниматель {{customer_name}}{{/customer_type_ip}}, паспорт/ИНН: {{customer_passport_or_inn}}, адрес: {{customer_address}}, именуемый(ая) в дальнейшем «Заказчик», с одной стороны, и\n\n{{#contractor_type_individual}}Гр. {{contractor_name}}{{/contractor_type_individual}}{{#contractor_type_organization}}{{contractor_name}}{{/contractor_type_organization}}{{#contractor_type_ip}}Индивидуальный предприниматель {{contractor_name}}{{/contractor_type_ip}}, паспорт/ИНН: {{contractor_passport_or_inn}}, адрес: {{contractor_address}}, именуемый(ая) в дальнейшем «Подрядчик», с другой стороны,\n\nзаключили настоящий договор о нижеследующем:\n\n1. ПРЕДМЕТ ДОГОВОРА\n\n1.1. Подрядчик обязуется выполнить по заданию Заказчика следующие работы (далее — «Работы»): {{work_description}}.\n1.2. Адрес выполнения Работ: {{work_address}}.\n1.3. Ожидаемый результат: {{work_result}}.\n1.4. Материалы: {{#materials_provided_by_contractor}}предоставляются Подрядчиком и включены в стоимость работ.{{/materials_provided_by_contractor}}{{#materials_provided_by_customer}}предоставляются Заказчиком.{{/materials_provided_by_customer}}{{#materials_provided_by_shared}}предоставляются совместно сторонами.{{/materials_provided_by_shared}}{{#materials_description}}\nРаспределение материалов: {{materials_description}}.{{/materials_description}}\n\n2. СРОКИ ВЫПОЛНЕНИЯ РАБОТ\n\n2.1. Подрядчик обязуется выполнить Работы в срок с «{{work_start_date}}» по «{{work_end_date}}».{{#has_stages}}\n2.2. Этапы выполнения Работ: {{stages_description}}.{{/has_stages}}\n\n3. СТОИМОСТЬ РАБОТ И ПОРЯДОК РАСЧЁТОВ\n\n3.1. Общая стоимость Работ составляет {{total_price}} ({{total_price_words}}) рублей{{#price_includes_materials}}, включая стоимость материалов{{/price_includes_materials}}.\n3.2. Порядок оплаты: {{#payment_schedule_prepayment_then_final}}Заказчик вносит предоплату в размере {{prepayment_percent}}% от стоимости работ, оставшаяся сумма оплачивается после приёмки Работ.{{/payment_schedule_prepayment_then_final}}{{#payment_schedule_by_stage}}оплата производится поэтапно по завершении каждого этапа.{{/payment_schedule_by_stage}}{{#payment_schedule_after_acceptance}}полная оплата производится после подписания Акта приёмки-сдачи выполненных работ.{{/payment_schedule_after_acceptance}}\n\n4. ПРАВА И ОБЯЗАННОСТИ СТОРОН\n\n4.1. Подрядчик обязуется:\n4.1.1. Выполнить Работы качественно и в установленные сроки.\n4.1.2. Соблюдать строительные нормы и правила (СНиП), ГОСТы и иные нормативные документы.\n4.1.3. Обеспечить безопасность проведения Работ.\n4.1.4. Убрать строительный мусор после завершения Работ.\n4.1.5. Незамедлительно уведомить Заказчика о возникновении обстоятельств, препятствующих выполнению Работ.\n\n4.2. Заказчик обязуется:\n4.2.1. Обеспечить доступ к месту выполнения Работ.\n4.2.2. Своевременно принять выполненные Работы и оплатить их.\n4.2.3. При необходимости предоставить материалы в согласованные сроки.\n\n5. ПРИЁМКА РАБОТ\n\n5.1. По завершении Работ Подрядчик уведомляет Заказчика и предоставляет Акт приёмки-сдачи выполненных работ.\n5.2. Заказчик в течение {{acceptance_days}} ({{acceptance_days}}) рабочих дней рассматривает Акт и подписывает его либо направляет мотивированный отказ с указанием недостатков.\n5.3. В случае обнаружения недостатков Подрядчик обязан устранить их в течение {{defect_fix_days}} ({{defect_fix_days}}) календарных дней за свой счёт.\n\n6. ГАРАНТИЙНЫЕ ОБЯЗАТЕЛЬСТВА\n\n6.1. Подрядчик предоставляет гарантию на выполненные Работы сроком на {{warranty_months}} ({{warranty_months}}) месяцев с даты подписания Акта приёмки-сдачи.\n6.2. В случае обнаружения в гарантийный период недостатков, возникших по вине Подрядчика, Подрядчик обязан устранить их за свой счёт в разумный срок.\n\n7. ОТВЕТСТВЕННОСТЬ СТОРОН\n\n7.1. В случае нарушения сроков выполнения Работ Подрядчик уплачивает Заказчику пени в размере 0,1% от стоимости Работ за каждый день просрочки.\n7.2. В случае нарушения сроков оплаты Заказчик уплачивает Подрядчику пени в размере 0,1% от неоплаченной суммы за каждый день просрочки.\n7.3. Стороны освобождаются от ответственности за частичное или полное неисполнение обязательств, если оно вызвано обстоятельствами непреодолимой силы.\n\n8. ПОРЯДОК РАСТОРЖЕНИЯ ДОГОВОРА\n\n8.1. Заказчик вправе отказаться от исполнения настоящего договора в любое время до приёмки результата Работ при условии оплаты Подрядчику фактически выполненных работ и возмещения убытков.\n8.2. Подрядчик вправе отказаться от исполнения договора при существенном нарушении Заказчиком своих обязательств.\n\n9. ЗАКЛЮЧИТЕЛЬНЫЕ ПОЛОЖЕНИЯ\n\n9.1. Настоящий договор составлен в двух экземплярах, по одному для каждой из сторон.\n9.2. Все изменения и дополнения действительны при условии, если они совершены в письменной форме и подписаны обеими сторонами.\n9.3. Споры разрешаются путём переговоров, а при недостижении согласия — в судебном порядке.\n\n10. АДРЕСА И РЕКВИЗИТЫ СТОРОН\n\nЗаказчик:\n{{customer_name}}\nПаспорт/ИНН: {{customer_passport_or_inn}}\nАдрес: {{customer_address}}\nПодпись: _______________ / {{customer_name}} /\n\nПодрядчик:\n{{contractor_name}}\nПаспорт/ИНН: {{contractor_passport_or_inn}}\nАдрес: {{contractor_address}}\nПодпись: _______________ / {{contractor_name}} /"
+  },
+  "legal_references": [
+    { "article": "ст. 702 ГК РФ", "description": "Договор подряда" },
+    { "article": "ст. 708 ГК РФ", "description": "Сроки выполнения работ" },
+    { "article": "ст. 709 ГК РФ", "description": "Цена работы" },
+    { "article": "ст. 711 ГК РФ", "description": "Порядок оплаты работы" },
+    { "article": "ст. 720 ГК РФ", "description": "Приёмка работы" },
+    { "article": "ст. 722 ГК РФ", "description": "Гарантия качества работы" },
+    { "article": "ст. 723 ГК РФ", "description": "Ответственность подрядчика за ненадлежащее качество" },
+    { "article": "ст. 753 ГК РФ", "description": "Последствия досрочного прекращения договора" }
+  ]
+}

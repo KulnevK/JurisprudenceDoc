@@ -1,0 +1,93 @@
+{
+  "slug": "employment-termination",
+  "title": "Соглашение о расторжении трудового договора",
+  "description": "Соглашение о прекращении трудового договора по соглашению сторон (ст. 78 ТК РФ).",
+  "icon": "📝",
+  "category": "employment",
+  "sections": [
+    {
+      "id": "employer",
+      "title": "Работодатель",
+      "description": "Данные работодателя",
+      "fields": [
+        { "id": "employer_name", "label": "Наименование работодателя / ФИО", "type": "text", "required": true, "placeholder": "ООО «Компания» / Иванов Иван Иванович" },
+        { "id": "employer_inn", "label": "ИНН работодателя", "type": "text", "required": false, "placeholder": "7701234567" },
+        { "id": "employer_address", "label": "Адрес работодателя", "type": "text", "required": true, "placeholder": "г. Москва, ул. Примерная, д. 1" },
+        { "id": "employer_representative", "label": "Представитель работодателя (ФИО, должность)", "type": "text", "required": true, "placeholder": "Петров Пётр Петрович, Генеральный директор" },
+        { "id": "employer_basis", "label": "Действует на основании", "type": "select", "required": true, "options": [
+          { "label": "Устава", "value": "charter" },
+          { "label": "Доверенности", "value": "power_of_attorney" },
+          { "label": "Лично (как физлицо / ИП)", "value": "personal" }
+        ]}
+      ]
+    },
+    {
+      "id": "employee",
+      "title": "Работник",
+      "description": "Данные работника",
+      "fields": [
+        { "id": "employee_full_name", "label": "ФИО работника (полностью)", "type": "text", "required": true, "placeholder": "Сидоров Сидор Сидорович" },
+        { "id": "employee_passport", "label": "Паспортные данные работника", "type": "text", "required": true, "placeholder": "Серия 0000 № 000000, выдан..." },
+        { "id": "employee_address", "label": "Адрес регистрации работника", "type": "text", "required": true, "placeholder": "г. Москва, ул. Примерная, д. 3, кв. 3" },
+        { "id": "employee_job_title", "label": "Должность работника", "type": "text", "required": true, "placeholder": "Менеджер по продажам" }
+      ]
+    },
+    {
+      "id": "contract_info",
+      "title": "Данные трудового договора",
+      "description": "Информация о расторгаемом трудовом договоре",
+      "fields": [
+        { "id": "contract_number", "label": "Номер трудового договора", "type": "text", "required": true, "placeholder": "ТД-123" },
+        { "id": "contract_date", "label": "Дата заключения трудового договора", "type": "date", "required": true },
+        { "id": "dismissal_date", "label": "Дата увольнения (последний рабочий день)", "type": "date", "required": true }
+      ]
+    },
+    {
+      "id": "settlement",
+      "title": "Условия расчёта",
+      "description": "Компенсации и выплаты при увольнении",
+      "fields": [
+        { "id": "has_compensation", "label": "Работнику выплачивается выходное пособие / компенсация", "type": "checkbox", "required": false, "default": false },
+        { "id": "compensation_amount", "label": "Сумма компенсации (руб.)", "type": "number", "required": false, "placeholder": "160000" },
+        { "id": "compensation_description", "label": "Описание компенсации", "type": "textarea", "required": false, "placeholder": "Выходное пособие в размере двух средних месячных заработных плат" },
+        { "id": "vacation_compensation", "label": "Компенсация за неиспользованный отпуск", "type": "select", "required": true, "options": [
+          { "label": "Выплачивается (рассчитывается бухгалтерией)", "value": "paid" },
+          { "label": "Неиспользованный отпуск отсутствует", "value": "none" }
+        ]},
+        { "id": "salary_paid_until", "label": "Заработная плата выплачивается по дату увольнения включительно", "type": "checkbox", "required": false, "default": true }
+      ]
+    },
+    {
+      "id": "additional",
+      "title": "Дополнительные условия",
+      "description": "Особые условия соглашения",
+      "fields": [
+        { "id": "non_disparagement", "label": "Стороны обязуются не распространять негативную информацию друг о друге", "type": "checkbox", "required": false, "default": false },
+        { "id": "return_property", "label": "Работник обязуется вернуть имущество работодателя", "type": "checkbox", "required": false, "default": true },
+        { "id": "return_property_description", "label": "Перечень имущества для возврата", "type": "textarea", "required": false, "placeholder": "Ноутбук, пропуск, ключи от офиса, корпоративный телефон" },
+        { "id": "no_claims", "label": "Стороны не имеют взаимных претензий", "type": "checkbox", "required": false, "default": true },
+        { "id": "additional_terms", "label": "Дополнительные условия (если есть)", "type": "textarea", "required": false, "placeholder": "Работодатель обязуется предоставить рекомендательное письмо..." }
+      ]
+    },
+    {
+      "id": "signing",
+      "title": "Заключение соглашения",
+      "description": "Место и дата подписания",
+      "fields": [
+        { "id": "city", "label": "Город заключения соглашения", "type": "text", "required": true, "placeholder": "Москва" },
+        { "id": "signing_date", "label": "Дата заключения соглашения", "type": "date", "required": true }
+      ]
+    }
+  ],
+  "document_template": {
+    "title": "СОГЛАШЕНИЕ\nо расторжении трудового договора",
+    "body": "г. {{city}}                                                                                    «{{signing_date}}»\n\n{{employer_name}}, именуемый(ая) в дальнейшем «Работодатель», в лице {{employer_representative}}, действующего(ей) на основании {{#employer_basis_charter}}Устава{{/employer_basis_charter}}{{#employer_basis_power_of_attorney}}Доверенности{{/employer_basis_power_of_attorney}}{{#employer_basis_personal}}лично{{/employer_basis_personal}}, с одной стороны, и\n\nГр. {{employee_full_name}}, паспорт: {{employee_passport}}, зарегистрированный(ая) по адресу: {{employee_address}}, именуемый(ая) в дальнейшем «Работник», с другой стороны,\n\nзаключили настоящее соглашение о нижеследующем:\n\n1. ПРЕДМЕТ СОГЛАШЕНИЯ\n\n1.1. Стороны пришли к соглашению о расторжении трудового договора №{{contract_number}} от {{contract_date}} (далее — «Трудовой договор») по соглашению сторон в соответствии с п. 1 ч. 1 ст. 77, ст. 78 Трудового кодекса Российской Федерации.\n\n1.2. Последним рабочим днём Работника является «{{dismissal_date}}».\n\n2. УСЛОВИЯ РАСТОРЖЕНИЯ\n\n2.1. Работник увольняется с должности «{{employee_job_title}}» по соглашению сторон (п. 1 ч. 1 ст. 77 ТК РФ).{{#has_compensation}}\n\n2.2. Работодатель выплачивает Работнику выходное пособие (компенсацию) в размере {{compensation_amount}} ({{compensation_amount_words}}) рублей.{{#compensation_description}}\n{{compensation_description}}.{{/compensation_description}}{{/has_compensation}}\n\n2.{{#has_compensation}}3{{/has_compensation}}{{^has_compensation}}2{{/has_compensation}}. Работнику выплачивается компенсация за неиспользованный ежегодный оплачиваемый отпуск (при наличии), рассчитываемая в соответствии с действующим законодательством.\n\n2.{{#has_compensation}}4{{/has_compensation}}{{^has_compensation}}3{{/has_compensation}}. Заработная плата выплачивается Работнику по дату увольнения включительно.\n\n3. ВЗАИМНЫЕ ОБЯЗАТЕЛЬСТВА СТОРОН{{#return_property}}\n\n3.1. Работник обязуется возвратить Работодателю до даты увольнения следующее имущество: {{#return_property_description}}{{return_property_description}}{{/return_property_description}}{{^return_property_description}}всё полученное в период работы имущество Работодателя.{{/return_property_description}}{{/return_property}}{{#non_disparagement}}\n\n3.{{#return_property}}2{{/return_property}}{{^return_property}}1{{/return_property}}. Стороны обязуются не распространять информацию, порочащую деловую репутацию друг друга.{{/non_disparagement}}{{#no_claims}}\n\n3.{{#return_property}}{{#non_disparagement}}3{{/non_disparagement}}{{^non_disparagement}}2{{/non_disparagement}}{{/return_property}}{{^return_property}}{{#non_disparagement}}2{{/non_disparagement}}{{^non_disparagement}}1{{/non_disparagement}}{{/return_property}}. Стороны подтверждают, что на момент подписания настоящего Соглашения не имеют друг к другу взаимных претензий, связанных с трудовыми отношениями.{{/no_claims}}{{#additional_terms}}\n\n3.{{#return_property}}{{#non_disparagement}}{{#no_claims}}4{{/no_claims}}{{^no_claims}}3{{/no_claims}}{{/non_disparagement}}{{^non_disparagement}}{{#no_claims}}3{{/no_claims}}{{^no_claims}}2{{/no_claims}}{{/non_disparagement}}{{/return_property}}{{^return_property}}{{#non_disparagement}}{{#no_claims}}3{{/no_claims}}{{^no_claims}}2{{/no_claims}}{{/non_disparagement}}{{^non_disparagement}}{{#no_claims}}2{{/no_claims}}{{^no_claims}}1{{/no_claims}}{{/non_disparagement}}{{/return_property}}. Дополнительные условия: {{additional_terms}}.{{/additional_terms}}\n\n4. ПОРЯДОК ОФОРМЛЕНИЯ УВОЛЬНЕНИЯ\n\n4.1. В последний рабочий день Работодатель обязуется:\n4.1.1. Издать приказ об увольнении Работника по соглашению сторон (п. 1 ч. 1 ст. 77 ТК РФ).\n4.1.2. Внести запись в трудовую книжку Работника (при её наличии).\n4.1.3. Произвести полный расчёт с Работником в соответствии со ст. 140 ТК РФ.\n4.1.4. Выдать Работнику трудовую книжку (или предоставить сведения о трудовой деятельности по ст. 66.1 ТК РФ) и иные документы, связанные с работой, по письменному заявлению Работника.\n\n5. ЗАКЛЮЧИТЕЛЬНЫЕ ПОЛОЖЕНИЯ\n\n5.1. Настоящее Соглашение является неотъемлемой частью Трудового договора и подтверждает волеизъявление обеих сторон на его прекращение.\n5.2. Настоящее Соглашение составлено в двух экземплярах, по одному для каждой из сторон, имеющих равную юридическую силу.\n5.3. Настоящее Соглашение вступает в силу с момента его подписания обеими сторонами.\n5.4. После подписания настоящего Соглашения Работник не вправе отозвать его в одностороннем порядке (Определение Верховного Суда РФ от 18.03.2014 № 46-КГ14-1).\n\n6. АДРЕСА И РЕКВИЗИТЫ СТОРОН\n\nРаботодатель:\n{{employer_name}}\nИНН: {{employer_inn}}\nАдрес: {{employer_address}}\nПредставитель: {{employer_representative}}\nПодпись: _______________ / {{employer_representative}} /\n\nРаботник:\nФИО: {{employee_full_name}}\nПаспорт: {{employee_passport}}\nАдрес: {{employee_address}}\nПодпись: _______________ / {{employee_full_name}} /\n\nЭкземпляр Соглашения получил(а):\n_______________ / {{employee_full_name}} / «{{signing_date}}»"
+  },
+  "legal_references": [
+    { "article": "ст. 77 ТК РФ", "description": "Общие основания прекращения трудового договора" },
+    { "article": "ст. 78 ТК РФ", "description": "Расторжение трудового договора по соглашению сторон" },
+    { "article": "ст. 84.1 ТК РФ", "description": "Общий порядок оформления прекращения трудового договора" },
+    { "article": "ст. 127 ТК РФ", "description": "Реализация права на отпуск при увольнении" },
+    { "article": "ст. 140 ТК РФ", "description": "Сроки расчёта при увольнении" }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "slug": "car-rental-agreement",
+  "title": "Договор аренды автомобиля",
+  "description": "Договор аренды транспортного средства (с экипажем или без). На основе гл. 34 ГК РФ, ст. 632-649.",
+  "icon": "🚙",
+  "category": "contracts",
+  "sections": [
+    {
+      "id": "parties",
+      "title": "Стороны договора",
+      "description": "Укажите данные арендодателя и арендатора",
+      "fields": [
+        { "id": "lessor_type", "label": "Тип арендодателя", "type": "select", "required": true, "options": [
+          { "label": "Физическое лицо", "value": "individual" },
+          { "label": "Организация (юр. лицо)", "value": "organization" },
+          { "label": "Индивидуальный предприниматель", "value": "ip" }
+        ]},
+        { "id": "lessor_name", "label": "ФИО / Наименование арендодателя", "type": "text", "required": true, "placeholder": "Иванов Иван Иванович / ООО «Автопрокат»" },
+        { "id": "lessor_passport_or_inn", "label": "Паспорт (физлицо) / ИНН (юрлицо/ИП)", "type": "text", "required": true, "placeholder": "Серия 0000 № 000000, выдан..." },
+        { "id": "lessor_address", "label": "Адрес арендодателя", "type": "text", "required": true, "placeholder": "г. Москва, ул. Примерная, д. 1, кв. 1" },
+        { "id": "lessee_type", "label": "Тип арендатора", "type": "select", "required": true, "options": [
+          { "label": "Физическое лицо", "value": "individual" },
+          { "label": "Организация (юр. лицо)", "value": "organization" },
+          { "label": "Индивидуальный предприниматель", "value": "ip" }
+        ]},
+        { "id": "lessee_name", "label": "ФИО / Наименование арендатора", "type": "text", "required": true, "placeholder": "Петров Пётр Петрович / ООО «Компания»" },
+        { "id": "lessee_passport_or_inn", "label": "Паспорт (физлицо) / ИНН (юрлицо/ИП)", "type": "text", "required": true, "placeholder": "Серия 0000 № 000000, выдан..." },
+        { "id": "lessee_address", "label": "Адрес арендатора", "type": "text", "required": true, "placeholder": "г. Москва, ул. Примерная, д. 2, кв. 2" },
+        { "id": "lessee_driver_license", "label": "Водительское удостоверение арендатора", "type": "text", "required": true, "placeholder": "77 АА 123456, выдано..." }
+      ]
+    },
+    {
+      "id": "vehicle",
+      "title": "Транспортное средство",
+      "description": "Подробные данные автомобиля",
+      "fields": [
+        { "id": "car_make", "label": "Марка", "type": "text", "required": true, "placeholder": "Hyundai" },
+        { "id": "car_model", "label": "Модель", "type": "text", "required": true, "placeholder": "Solaris" },
+        { "id": "car_year", "label": "Год выпуска", "type": "number", "required": true, "placeholder": "2021" },
+        { "id": "car_color", "label": "Цвет", "type": "text", "required": true, "placeholder": "Чёрный" },
+        { "id": "car_vin", "label": "VIN", "type": "text", "required": true, "placeholder": "XTA12345678901234" },
+        { "id": "car_plate", "label": "Государственный регистрационный знак", "type": "text", "required": true, "placeholder": "А123БВ777" },
+        { "id": "car_condition", "label": "Техническое состояние", "type": "select", "required": true, "options": [
+          { "label": "Исправен, в отличном состоянии", "value": "excellent" },
+          { "label": "Исправен, в хорошем состоянии", "value": "good" },
+          { "label": "Исправен, с незначительными внешними дефектами", "value": "fair" }
+        ]},
+        { "id": "has_defects", "label": "Имеются внешние повреждения / дефекты", "type": "checkbox", "required": false, "default": false },
+        { "id": "defects_description", "label": "Описание дефектов (если есть)", "type": "textarea", "required": false, "placeholder": "Незначительная царапина на правом крыле" },
+        { "id": "fuel_level", "label": "Уровень топлива при передаче", "type": "select", "required": true, "options": [
+          { "label": "Полный бак", "value": "full" },
+          { "label": "3/4 бака", "value": "three_quarter" },
+          { "label": "1/2 бака", "value": "half" },
+          { "label": "1/4 бака", "value": "quarter" }
+        ]}
+      ]
+    },
+    {
+      "id": "terms",
+      "title": "Условия аренды",
+      "description": "Срок, стоимость и условия использования",
+      "fields": [
+        { "id": "with_crew", "label": "Аренда с экипажем (водитель предоставляется арендодателем)", "type": "checkbox", "required": false, "default": false },
+        { "id": "rental_start", "label": "Дата начала аренды", "type": "date", "required": true },
+        { "id": "rental_end", "label": "Дата окончания аренды", "type": "date", "required": true },
+        { "id": "rental_duration", "label": "Срок аренды (дней)", "type": "number", "required": true, "placeholder": "30" },
+        { "id": "daily_rate", "label": "Стоимость аренды за сутки (руб.)", "type": "number", "required": true, "placeholder": "2500" },
+        { "id": "total_rental_price", "label": "Общая стоимость аренды (руб.)", "type": "number", "required": true, "placeholder": "75000" },
+        { "id": "deposit_amount", "label": "Сумма залога (руб.)", "type": "number", "required": false, "placeholder": "30000" },
+        { "id": "mileage_limit", "label": "Ограничение пробега (км/сутки, 0 = без ограничения)", "type": "number", "required": false, "default": 0, "placeholder": "250" },
+        { "id": "overmile_penalty", "label": "Штраф за превышение пробега (руб./км)", "type": "number", "required": false, "default": 5, "placeholder": "5" },
+        { "id": "use_purpose", "label": "Цель использования автомобиля", "type": "select", "required": true, "options": [
+          { "label": "Личные цели", "value": "personal" },
+          { "label": "Коммерческие цели (такси, курьер)", "value": "commercial" },
+          { "label": "Свадьба / торжественное мероприятие", "value": "event" }
+        ]}
+      ]
+    },
+    {
+      "id": "insurance",
+      "title": "Страхование и ответственность",
+      "description": "Страховое покрытие и ответственность сторон",
+      "fields": [
+        { "id": "has_osago", "label": "ОСАГО оформлен", "type": "checkbox", "required": false, "default": true },
+        { "id": "has_kasko", "label": "КАСКО оформлен", "type": "checkbox", "required": false, "default": false },
+        { "id": "insurance_paid_by", "label": "Страховые расходы несёт", "type": "select", "required": false, "options": [
+          { "label": "Арендодатель (включены в стоимость)", "value": "lessor" },
+          { "label": "Арендатор (оплачивает отдельно)", "value": "lessee" }
+        ]},
+        { "id": "damage_liability", "label": "Ответственность за повреждения", "type": "select", "required": true, "options": [
+          { "label": "Арендатор возмещает полную стоимость ремонта", "value": "full_liability" },
+          { "label": "Арендатор возмещает стоимость за вычетом залога", "value": "partial_liability" },
+          { "label": "Покрытие за счёт страховки КАСКО (при наличии)", "value": "insurance_coverage" }
+        ]}
+      ]
+    },
+    {
+      "id": "signing",
+      "title": "Заключение договора",
+      "description": "Место и дата подписания",
+      "fields": [
+        { "id": "city", "label": "Город заключения договора", "type": "text", "required": true, "placeholder": "Москва" },
+        { "id": "signing_date", "label": "Дата заключения договора", "type": "date", "required": true }
+      ]
+    }
+  ],
+  "document_template": {
+    "title": "ДОГОВОР АРЕНДЫ ТРАНСПОРТНОГО СРЕДСТВА",
+    "subtitle": "{{#with_crew}}(с экипажом){{/with_crew}}{{^with_crew}}(без экипажа){{/with_crew}}",
+    "body": "г. {{city}}                                                                                    «{{signing_date}}»\n\n{{#lessor_type_individual}}Гр. {{lessor_name}}{{/lessor_type_individual}}{{#lessor_type_organization}}{{lessor_name}}{{/lessor_type_organization}}{{#lessor_type_ip}}Индивидуальный предприниматель {{lessor_name}}{{/lessor_type_ip}}, паспорт/ИНН: {{lessor_passport_or_inn}}, адрес: {{lessor_address}}, именуемый(ая) в дальнейшем «Арендодатель», с одной стороны, и\n\n{{#lessee_type_individual}}Гр. {{lessee_name}}{{/lessee_type_individual}}{{#lessee_type_organization}}{{lessee_name}}{{/lessee_type_organization}}{{#lessee_type_ip}}Индивидуальный предприниматель {{lessee_name}}{{/lessee_type_ip}}, паспорт/ИНН: {{lessee_passport_or_inn}}, адрес: {{lessee_address}}, водительское удостоверение: {{lessee_driver_license}}, именуемый(ая) в дальнейшем «Арендатор», с другой стороны,\n\nзаключили настоящий договор о нижеследующем:\n\n1. ПРЕДМЕТ ДОГОВОРА\n\n1.1. Арендодатель передаёт, а Арендатор принимает во временное возмездное пользование{{#with_crew}} с экипажем{{/with_crew}}{{^with_crew}} без экипажа{{/with_crew}} следующее транспортное средство (далее — «Автомобиль»):\n— Марка: {{car_make}}\n— Модель: {{car_model}}\n— Год выпуска: {{car_year}}\n— Цвет: {{car_color}}\n— VIN: {{car_vin}}\n— Государственный регистрационный знак: {{car_plate}}\n— Техническое состояние: {{car_condition}}{{#has_defects}}\n— Дефекты при передаче: {{defects_description}}{{/has_defects}}\n— Уровень топлива: {{fuel_level}}\n\n1.2. Автомобиль передаётся в состоянии, пригодном для эксплуатации, с действующим полисом ОСАГО.\n\n2. СРОК АРЕНДЫ\n\n2.1. Настоящий договор заключён сроком на {{rental_duration}} дней с «{{rental_start}}» по «{{rental_end}}».\n2.2. Арендатор вправе продлить срок аренды по соглашению сторон.\n\n3. АРЕНДНАЯ ПЛАТА И ПОРЯДОК РАСЧЁТОВ\n\n3.1. Стоимость аренды составляет {{daily_rate}} ({{daily_rate_words}}) рублей за сутки.\n3.2. Общая стоимость аренды за весь срок: {{total_rental_price}} ({{total_rental_price_words}}) рублей.{{#deposit_amount}}\n3.3. При подписании договора Арендатор вносит залог в размере {{deposit_amount}} ({{deposit_amount_words}}) рублей.\n3.4. Залог возвращается Арендатору при возврате Автомобиля в надлежащем состоянии и при отсутствии нарушений условий договора.{{/deposit_amount}}\n\n4. ПРАВА И ОБЯЗАННОСТИ СТОРОН\n\n4.1. Арендодатель обязуется:\n4.1.1. Передать Автомобиль в исправном состоянии, соответствующем описанию в п. 1.1.\n4.1.2. Предоставить документы на Автомобиль (СТС, страховой полис).\n4.1.3. Обеспечить техническое обслуживание Автомобиля.{{#with_crew}}\n4.1.4. Предоставить водителя для управления Автомобилем.{{/with_crew}}\n\n4.2. Арендатор обязуется:\n4.2.1. Использовать Автомобиль по назначению: {{use_purpose}}.\n4.2.2. Содержать Автомобиль в исправном состоянии, обеспечивать его надлежащую эксплуатацию.\n4.2.3. Своевременно вносить арендную плату.\n4.2.4. Не передавать Автомобиль третьим лицам без согласия Арендодателя.\n4.2.5. Возвратить Автомобиль в том состоянии, в котором он был получен, с учётом нормального износа.{{#mileage_limit}}\n4.2.6. Не превышать ограничение пробега: {{mileage_limit}} км/сутки. Превышение оплачивается из расчёта {{overmile_penalty}} руб./км.{{/mileage_limit}}\n4.2.{{#mileage_limit}}7{{/mileage_limit}}{{^mileage_limit}}6{{/mileage_limit}}. При возврате Автомобиля уровень топлива должен соответствовать уровню при передаче.\n\n5. СТРАХОВАНИЕ И ОТВЕТСТВЕННОСТЬ\n\n5.1. Автомобиль застрахован:{{#has_osago}} ОСАГО (действующий).{{/has_osago}}{{#has_kasko}} КАСКО (действующий).{{/has_kasko}}{{^has_osago}}{{^has_kasko}} не застрахован.{{/has_kasko}}{{/has_osago}}\n5.2. Ответственность за повреждения: {{#damage_liability_full_liability}}Арендатор возмещает полную стоимость ремонта.{{/damage_liability_full_liability}}{{#damage_liability_partial_liability}}Арендатор возмещает стоимость ремонта за вычетом суммы залога.{{/damage_liability_partial_liability}}{{#damage_liability_insurance_coverage}}покрытие за счёт страховки КАСКО.{{/damage_liability_insurance_coverage}}\n5.3. Арендатор несёт полную ответственность за ущерб, причинённый третьим лицам в результате использования Автомобиля.\n5.4. Штрафы за нарушение ПДД, полученные в период аренды, оплачиваются Арендатором.\n\n6. ПОРЯДОК ВОЗВРАТА АВТОМОБИЛЯ\n\n6.1. Автомобиль возвращается Арендатором в срок, указанный в п. 2.1, по месту, согласованному сторонами.\n6.2. При возврате стороны составляют акт приёмки-передачи с указанием состояния Автомобиля и уровня топлива.\n6.3. В случае задержки возврата более чем на 3 часа Арендатор оплачивает дополнительные сутки аренды.\n\n7. ПОРЯДОК РАСТОРЖЕНИЯ ДОГОВОРА\n\n7.1. Договор может быть расторгнут по соглашению сторон в любое время.\n7.2. Арендодатель вправе досрочно расторгнуть договор в случае нарушения Арендатором условий использования Автомобиля.\n\n8. ЗАКЛЮЧИТЕЛЬНЫЕ ПОЛОЖЕНИЯ\n\n8.1. Настоящий договор составлен в двух экземплярах, по одному для каждой из сторон.\n8.2. Все изменения и дополнения действительны при условии, если они совершены в письменной форме и подписаны обеими сторонами.\n8.3. Споры разрешаются путём переговоров, а при недостижении согласия — в судебном порядке.\n\n9. АДРЕСА И РЕКВИЗИТЫ СТОРОН\n\nАрендодатель:\n{{lessor_name}}\nПаспорт/ИНН: {{lessor_passport_or_inn}}\nАдрес: {{lessor_address}}\nПодпись: _______________ / {{lessor_name}} /\n\nАрендатор:\n{{lessee_name}}\nПаспорт/ИНН: {{lessee_passport_or_inn}}\nАдрес: {{lessee_address}}\nВод. удостоверение: {{lessee_driver_license}}\nПодпись: _______________ / {{lessee_name}} /"
+  },
+  "legal_references": [
+    { "article": "ст. 632 ГК РФ", "description": "Договор аренды транспортного средства с экипажем" },
+    { "article": "ст. 636 ГК РФ", "description": "Обязанности арендатора по содержанию ТС (с экипажем)" },
+    { "article": "ст. 637 ГК РФ", "description": "Ответственность по договору аренды ТС с экипажем" },
+    { "article": "ст. 642 ГК РФ", "description": "Договор аренды транспортного средства без экипажа" },
+    { "article": "ст. 646 ГК РФ", "description": "Обязанности арендатора (без экипажа)" },
+    { "article": "ст. 648 ГК РФ", "description": "Ответственность по договору аренды ТС без экипажа" },
+    { "article": "ст. 649 ГК РФ", "description": "Применение общих положений об аренде" }
+  ]
+}

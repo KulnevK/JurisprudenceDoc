@@ -1,0 +1,99 @@
+{
+  "slug": "car-sale-agreement",
+  "title": "Договор купли-продажи автомобиля",
+  "description": "Договор купли-продажи транспортного средства между физическими лицами. Соответствует ГК РФ и правилам регистрации ТС.",
+  "icon": "🚗",
+  "category": "contracts",
+  "sections": [
+    {
+      "id": "parties",
+      "title": "Стороны договора",
+      "description": "Укажите данные продавца и покупателя",
+      "fields": [
+        { "id": "seller_full_name", "label": "ФИО продавца (полностью)", "type": "text", "required": true, "placeholder": "Иванов Иван Иванович" },
+        { "id": "seller_passport", "label": "Паспортные данные продавца", "type": "text", "required": true, "placeholder": "Серия 0000 № 000000, выдан..." },
+        { "id": "seller_address", "label": "Адрес регистрации продавца", "type": "text", "required": true, "placeholder": "г. Москва, ул. Примерная, д. 1, кв. 1" },
+        { "id": "seller_phone", "label": "Телефон продавца", "type": "text", "required": false, "placeholder": "+7 (999) 123-45-67" },
+        { "id": "buyer_full_name", "label": "ФИО покупателя (полностью)", "type": "text", "required": true, "placeholder": "Петров Пётр Петрович" },
+        { "id": "buyer_passport", "label": "Паспортные данные покупателя", "type": "text", "required": true, "placeholder": "Серия 0000 № 000000, выдан..." },
+        { "id": "buyer_address", "label": "Адрес регистрации покупателя", "type": "text", "required": true, "placeholder": "г. Москва, ул. Примерная, д. 2, кв. 2" },
+        { "id": "buyer_phone", "label": "Телефон покупателя", "type": "text", "required": false, "placeholder": "+7 (999) 765-43-21" }
+      ]
+    },
+    {
+      "id": "vehicle",
+      "title": "Транспортное средство",
+      "description": "Подробные данные автомобиля из ПТС/СТС",
+      "fields": [
+        { "id": "car_make", "label": "Марка", "type": "text", "required": true, "placeholder": "Toyota" },
+        { "id": "car_model", "label": "Модель", "type": "text", "required": true, "placeholder": "Camry" },
+        { "id": "car_year", "label": "Год выпуска", "type": "number", "required": true, "placeholder": "2020" },
+        { "id": "car_color", "label": "Цвет", "type": "text", "required": true, "placeholder": "Белый" },
+        { "id": "car_vin", "label": "VIN (идентификационный номер)", "type": "text", "required": true, "placeholder": "XTA12345678901234" },
+        { "id": "car_body_number", "label": "Номер кузова", "type": "text", "required": false, "placeholder": "1234567890" },
+        { "id": "car_engine_number", "label": "Номер двигателя", "type": "text", "required": false, "placeholder": "ABC123456" },
+        { "id": "car_engine_volume", "label": "Объём двигателя (куб. см)", "type": "number", "required": false, "placeholder": "2499" },
+        { "id": "car_power_hp", "label": "Мощность (л.с.)", "type": "number", "required": false, "placeholder": "180" },
+        { "id": "car_plate", "label": "Государственный регистрационный знак", "type": "text", "required": true, "placeholder": "А123БВ777" },
+        { "id": "pts_series", "label": "ПТС: серия и номер", "type": "text", "required": true, "placeholder": "77 АА 123456" },
+        { "id": "pts_date", "label": "ПТС: дата выдачи", "type": "date", "required": true },
+        { "id": "pts_issued_by", "label": "ПТС: кем выдан", "type": "text", "required": true, "placeholder": "Отделением ГИБДД УВД г. Москвы" },
+        { "id": "sts_series", "label": "СТС: серия и номер", "type": "text", "required": false, "placeholder": "77 АА 654321" },
+        { "id": "mileage_km", "label": "Пробег (км)", "type": "number", "required": false, "placeholder": "85000" }
+      ]
+    },
+    {
+      "id": "price",
+      "title": "Цена и порядок оплаты",
+      "description": "Стоимость автомобиля и условия оплаты",
+      "fields": [
+        { "id": "total_price", "label": "Стоимость автомобиля (руб.)", "type": "number", "required": true, "placeholder": "1500000" },
+        { "id": "payment_method", "label": "Способ оплаты", "type": "select", "required": true, "options": [
+          { "label": "Наличными при передаче", "value": "cash_on_delivery" },
+          { "label": "Банковским переводом", "value": "bank_transfer" },
+          { "label": "Наличными + банковский перевод (частично)", "value": "mixed" }
+        ]},
+        { "id": "prepayment_amount", "label": "Сумма задатка / предоплаты (руб., 0 = без задатка)", "type": "number", "required": false, "default": 0, "placeholder": "50000" }
+      ]
+    },
+    {
+      "id": "conditions",
+      "title": "Дополнительные условия",
+      "description": "Состояние автомобиля и особые условия",
+      "fields": [
+        { "id": "car_condition", "label": "Техническое состояние", "type": "select", "required": true, "options": [
+          { "label": "Исправен, в эксплуатации", "value": "working" },
+          { "label": "Исправен, не эксплуатируется", "value": "not_in_use" },
+          { "label": "Неисправен (с указанием недостатков)", "value": "defective" }
+        ]},
+        { "id": "has_defects", "label": "Автомобиль имеет скрытые дефекты / повреждения", "type": "checkbox", "required": false, "default": false },
+        { "id": "defects_description", "label": "Описание дефектов (если есть)", "type": "textarea", "required": false, "placeholder": "Царапина на переднем бампере, трещина на лобовом стекле" },
+        { "id": "has_encumbrance", "label": "Автомобиль обременён правами третьих лиц (залог, арест и т.п.)", "type": "checkbox", "required": false, "default": false },
+        { "id": "keys_count", "label": "Количество комплектов ключей", "type": "number", "required": false, "default": 1, "placeholder": "2" },
+        { "id": "winter_tires", "label": "Комплект зимней резины в комплекте", "type": "checkbox", "required": false, "default": false }
+      ]
+    },
+    {
+      "id": "signing",
+      "title": "Заключение договора",
+      "description": "Место и дата подписания",
+      "fields": [
+        { "id": "city", "label": "Город заключения договора", "type": "text", "required": true, "placeholder": "Москва" },
+        { "id": "signing_date", "label": "Дата заключения договора", "type": "date", "required": true }
+      ]
+    }
+  ],
+  "document_template": {
+    "title": "ДОГОВОР КУПЛИ-ПРОДАЖИ ТРАНСПОРТНОГО СРЕДСТВА",
+    "body": "г. {{city}}                                                                                    «{{signing_date}}»\n\nГр. {{seller_full_name}}, паспорт: {{seller_passport}}, зарегистрированный(ая) по адресу: {{seller_address}}, именуемый(ая) в дальнейшем «Продавец», с одной стороны, и\n\nГр. {{buyer_full_name}}, паспорт: {{buyer_passport}}, зарегистрированный(ая) по адресу: {{buyer_address}}, именуемый(ая) в дальнейшем «Покупатель», с другой стороны,\n\nзаключили настоящий договор о нижеследующем:\n\n1. ПРЕДМЕТ ДОГОВОРА\n\n1.1. Продавец обязуется передать в собственность, а Покупатель обязуется принять и оплатить следующее транспортное средство (далее — «Автомобиль»):\n— Марка: {{car_make}}\n— Модель: {{car_model}}\n— Год выпуска: {{car_year}}\n— Цвет: {{car_color}}\n— VIN: {{car_vin}}{{#car_body_number}}\n— Номер кузова: {{car_body_number}}{{/car_body_number}}{{#car_engine_number}}\n— Номер двигателя: {{car_engine_number}}{{/car_engine_number}}{{#car_engine_volume}}\n— Объём двигателя: {{car_engine_volume}} куб. см{{/car_engine_volume}}{{#car_power_hp}}\n— Мощность: {{car_power_hp}} л.с.{{/car_power_hp}}\n— Государственный регистрационный знак: {{car_plate}}\n— ПТС: {{pts_series}}, выдан {{pts_date}}, {{pts_issued_by}}{{#sts_series}}\n— СТС: {{sts_series}}{{/sts_series}}{{#mileage_km}}\n— Пробег: {{mileage_km}} км{{/mileage_km}}\n\n1.2. Продавец гарантирует, что на момент заключения настоящего договора Автомобиль ему принадлежит на праве собственности, не является предметом залога, не находится под арестом и не обременён правами третьих лиц.{{#has_encumbrance}}\nИсключение: {{has_encumbrance}}.{{/has_encumbrance}}\n\n2. ТЕХНИЧЕСКОЕ СОСТОЯНИЕ\n\n2.1. Техническое состояние Автомобиля: {{car_condition}}.{{#has_defects}}\n2.2. Автомобиль имеет следующие дефекты, о которых Покупатель уведомлён и с которыми согласен: {{defects_description}}.{{/has_defects}}{{^has_defects}}\n2.2. Продавец гарантирует отсутствие скрытых дефектов, не оговорённых настоящим договором.{{/has_defects}}\n2.3. Покупатель осмотрел Автомобиль, проверил его техническое состояние и VIN-номер до подписания настоящего договора.\n\n3. ЦЕНА ДОГОВОРА И ПОРЯДОК РАСЧЁТОВ\n\n3.1. Стоимость Автомобиля составляет {{total_price}} ({{total_price_words}}) рублей.{{#prepayment_amount}}\n3.2. Покупатель внёс задаток в размере {{prepayment_amount}} ({{prepayment_amount_words}}) рублей. Остальная сумма выплачивается при передаче Автомобиля.{{/prepayment_amount}}{{^prepayment_amount}}\n3.2. Оплата производится в полном объёме при передаче Автомобиля.{{/prepayment_amount}}\n3.3. Способ оплаты: {{#payment_method_cash_on_delivery}}наличные денежные средства.{{/payment_method_cash_on_delivery}}{{#payment_method_bank_transfer}}банковский перевод на счёт Продавца.{{/payment_method_bank_transfer}}{{#payment_method_mixed}}частично наличными, частично банковским переводом.{{/payment_method_mixed}}\n\n4. ПЕРЕДАЧА АВТОМОБИЛЯ\n\n4.1. Продавец обязуется передать Автомобиль Покупателю в день подписания настоящего договора.\n4.2. Одновременно с Автомобилем Продавец передаёт Покупателю:\n— ПТС ({{pts_series}});\n— СТС ({{sts_series}});{{#winter_tires}}\n— Комплект зимней резины;{{/winter_tires}}\n— {{keys_count}} комплект(а) ключей.\n4.3. Право собственности на Автомобиль переходит к Покупателю с момента передачи Автомобиля и его полной оплаты.\n4.4. Продавец обязан снять Автомобиль с регистрационного учёта в течение 10 (десяти) дней с даты заключения настоящего договора, если Покупатель не зарегистрирует Автомобиль на себя.\n\n5. ОТВЕТСТВЕННОСТЬ СТОРОН\n\n5.1. В случае нарушения сроков оплаты Продавец вправе расторгнуть настоящий договор и потребовать возврата Автомобиля.\n5.2. В случае обнаружения скрытых дефектов, не оговорённых Продавцом, Покупатель вправе потребовать соразмерного уменьшения покупной цены, безвозмездного устранения дефектов или возмещения расходов на их устранение в соответствии со ст. 475 ГК РФ.\n5.3. Стороны освобождаются от ответственности за частичное или полное неисполнение обязательств, если оно вызвано обстоятельствами непреодолимой силы.\n\n6. ПОРЯДОК РАЗРЕШЕНИЯ СПОРОВ\n\n6.1. Все споры разрешаются путём переговоров.\n6.2. При недостижении согласия споры подлежат рассмотрению в суде в соответствии с законодательством Российской Федерации.\n\n7. ЗАКЛЮЧИТЕЛЬНЫЕ ПОЛОЖЕНИЯ\n\n7.1. Настоящий договор составлен в трёх экземплярах: по одному для каждой из сторон и один для предоставления в органы ГИБДД.\n7.2. Все изменения и дополнения действительны при условии, если они совершены в письменной форме и подписаны обеими сторонами.\n\n8. АДРЕСА И РЕКВИЗИТЫ СТОРОН\n\nПродавец:\nФИО: {{seller_full_name}}\nПаспорт: {{seller_passport}}\nАдрес: {{seller_address}}{{#seller_phone}}\nТелефон: {{seller_phone}}{{/seller_phone}}\nПодпись: _______________ / {{seller_full_name}} /\n\nПокупатель:\nФИО: {{buyer_full_name}}\nПаспорт: {{buyer_passport}}\nАдрес: {{buyer_address}}{{#buyer_phone}}\nТелефон: {{buyer_phone}}{{/buyer_phone}}\nПодпись: _______________ / {{buyer_full_name}} /"
+  },
+  "legal_references": [
+    { "article": "ст. 454 ГК РФ", "description": "Договор купли-продажи" },
+    { "article": "ст. 455 ГК РФ", "description": "Условия договора купли-продажи" },
+    { "article": "ст. 456 ГК РФ", "description": "Обязанность продавца передать товар" },
+    { "article": "ст. 470 ГК РФ", "description": "Качество товара" },
+    { "article": "ст. 475 ГК РФ", "description": "Последствия передачи товара ненадлежащего качества" },
+    { "article": "ст. 486 ГК РФ", "description": "Оплата товара" },
+    { "article": "ст. 491 ГК РФ", "description": "Сохранение права собственности за продавцом" }
+  ]
+}
